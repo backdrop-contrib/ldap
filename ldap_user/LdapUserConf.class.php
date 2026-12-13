@@ -1236,7 +1236,7 @@ class LdapUserConf {
           $account->{$key} = $value;
         }
         $account->save();
-        return (boolean) $account;
+        return (bool) $account;
       }
     }
     else {
@@ -1408,7 +1408,7 @@ class LdapUserConf {
    * @return bool
    */
   public function isSynched($attr_token, $prov_events, $direction) {
-    $result = (boolean) (
+    $result = (bool) (
       isset($this->synchMapping[$direction][$attr_token]['prov_events']) &&
       count(array_intersect($prov_events, $this->synchMapping[$direction][$attr_token]['prov_events']))
     );

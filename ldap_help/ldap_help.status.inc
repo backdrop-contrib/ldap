@@ -466,7 +466,7 @@ function ldap_help_parse_form($form, $items) {
             break;
 
           case 'checkbox':
-            $value = (boolean) ($field_data['#default_value']) ? 'y' : 'n';
+            $value = (bool) ($field_data['#default_value']) ? 'y' : 'n';
             break;
 
           case 'hidden':
@@ -480,7 +480,7 @@ function ldap_help_parse_form($form, $items) {
             break;
         }
         if ($items[$fieldset_name][$field_name] == 'empty') {
-          $value = ((boolean) trim($value)) ? 'populated' : 'empty';
+          $value = ((bool) trim($value)) ? 'populated' : 'empty';
         }
         $status[] = [
           'title' => $field_name,

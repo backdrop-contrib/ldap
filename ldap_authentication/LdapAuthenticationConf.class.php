@@ -378,7 +378,7 @@ class LdapAuthenticationConf {
         $code_result = php_eval($code);
         $_name = NULL;
         $_ldap_user_entry = NULL;
-        if ((boolean) ($code_result) == FALSE) {
+        if ((bool) ($code_result) == FALSE) {
           return FALSE;
         }
       }

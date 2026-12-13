@@ -86,7 +86,7 @@ function ldap_user_ws($action, $direction_tag, $backdrop_user_name_or_dn, $key) 
         $new_account = $ldap_user_conf->provisionBackdropAccount($account, $user_edit, $ldap_user, TRUE);
         // @todo return boolean on first line, not human readable message
         $text = ($new_account) ? 'Created Account ' . $backdrop_user_name : 'Fails to Create Account ' . $backdrop_user_name;
-        return ldap_user_ws_out([(boolean) ($new_account), $text]);
+        return ldap_user_ws_out([(bool) ($new_account), $text]);
       }
       elseif ($direction = LDAP_USER_PROV_DIRECTION_TO_LDAP_ENTRY) {
         // No need for ldap_user_ldap_provision_semaphore call with webservice since not tied to single user like logon process.
@@ -99,7 +99,7 @@ function ldap_user_ws($action, $direction_tag, $backdrop_user_name_or_dn, $key) 
       if ($direction = LDAP_USER_PROV_DIRECTION_TO_BACKDROP_USER) {
         $saved_account = $ldap_user_conf->synchToBackdropAccount($backdrop_user, $user_edit, LDAP_USER_EVENT_SYNCH_TO_BACKDROP_USER, $ldap_user, TRUE);
         $text = ($saved_account) ? 'Updated Account ' . $backdrop_user_name : 'Failed to Update Account ' . $backdrop_user_name;
-        return ldap_user_ws_out([(boolean) ($saved_account), $text]);
+        return ldap_user_ws_out([(bool) ($saved_account), $text]);
       }
       elseif ($direction = LDAP_USER_PROV_DIRECTION_TO_LDAP_ENTRY) {
         $boolean_result = $ldap_user_conf->synchToLdapEntry($backdrop_user_name);
@@ -112,7 +112,7 @@ function ldap_user_ws($action, $direction_tag, $backdrop_user_name_or_dn, $key) 
         $backdrop_user->status = 0;
         $edit = ['status' => 0];
         $saved_account = user_save($backdrop_user);
-        return ldap_user_ws_out([(boolean) ($saved_account), 'Disabled Account ' . $backdrop_user_name]);
+        return ldap_user_ws_out([(bool) ($saved_account), 'Disabled Account ' . $backdrop_user_name]);
       }
       break;
 

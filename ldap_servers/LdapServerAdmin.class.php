@@ -232,7 +232,7 @@ class LdapServerAdmin extends LdapServer {
       if (isset($field['form'])) {
 
         if (!isset($field['form']['required']) && isset($field['schema']['not null']) && $field['form']['#type'] != 'checkbox') {
-          $field['form']['#required'] = (boolean) $field['schema']['not null'];
+          $field['form']['#required'] = (bool) $field['schema']['not null'];
         }
         if (isset($field['schema']['length']) && !isset($field['form']['#maxlength'])) {
           $field['form']['#maxlength'] = $field['schema']['length'];

@@ -71,12 +71,12 @@ function ldap_servers_admin_form_validate($form, &$form_state) {
   foreach ($errors as $error_name => $error_text) {
     form_set_error($error_name, t($error_text));
   }
-  $warnings = $server->backdropFormWarnings($op, $form_state['values'], (boolean) (count($errors) > 0));
+  $warnings = $server->backdropFormWarnings($op, $form_state['values'], (bool) (count($errors) > 0));
   foreach ($warnings as $warning_name => $warning_text) {
     backdrop_set_message($warning_text, 'warning');
   }
 
-  $form_state['ldap_warnings'] = (boolean) (count($warnings) > 0);
+  $form_state['ldap_warnings'] = (bool) (count($warnings) > 0);
 
 }
 

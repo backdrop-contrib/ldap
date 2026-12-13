@@ -258,7 +258,7 @@ function ldap_authentication_ldap_authenticated($user) {
  * administrators viewing the menu item.
  */
 function _ldap_authentication_user_access() {
-  return (boolean) (!$GLOBALS['user']->uid || !empty($GLOBALS['menu_admin']));
+  return (bool) (!$GLOBALS['user']->uid || !empty($GLOBALS['menu_admin']));
 }
 
 /**

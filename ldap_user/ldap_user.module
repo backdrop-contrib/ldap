@@ -686,7 +686,7 @@ function ldap_user_is_ldap_associated($account, $direction = NULL) {
     }
     elseif (isset($account->uid)) {
       $authname = ldap_user_get_authname($account);
-      $to_backdrop_user = (boolean) $authname;
+      $to_backdrop_user = (bool) $authname;
     }
   }
 
@@ -891,7 +891,7 @@ function ldap_user_user_insert($account) {
   $user_edit = array();
   $not_associated = ldap_user_ldap_exclude($account, $user_edit);
   // Check for first time user.
-  $new_account_request = (boolean) ($user->uid == 0 && $account->access == 0 && $account->login == 0);
+  $new_account_request = (bool) ($user->uid == 0 && $account->access == 0 && $account->login == 0);
   $already_provisioned_to_ldap = ldap_user_ldap_provision_semaphore('provision', 'get', $account->name);
   $already_synched_to_ldap = ldap_user_ldap_provision_semaphore('synch', 'user_action_query', $account->name);
   if ($not_associated || $already_synched_to_ldap || $already_synched_to_ldap || $new_account_request) {

@@ -689,7 +689,7 @@ function ldap_authentication_test_credentials($auth_conf, $sso_login, $authname,
         * what is contained in the global $_SERVER array populated by the web
         * server authentication.
         */
-      $credentials_pass = (boolean) ($ldap_user);
+      $credentials_pass = (bool) ($ldap_user);
     }
     elseif ($ldap_server->bind_method == LDAP_SERVERS_BIND_METHOD_USER) {
       /**

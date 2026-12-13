@@ -391,7 +391,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
       '#cols' => 50,
       '#rows' => 3,
       '#description' => t($this->allowTestPhpDescription, $tokens),
-      '#disabled' => (boolean) (!module_exists('php')),
+      '#disabled' => (bool) (!module_exists('php')),
     ];
 
     if (!module_exists('php')) {
@@ -405,7 +405,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
         Requires LDAP Authorization to be enabled and configured!'),
       '#default_value' => $this->excludeIfNoAuthorizations,
       '#description' => t($this->excludeIfNoAuthorizationsDescription, $tokens),
-      '#disabled' => (boolean) (!module_exists('ldap_authorization')),
+      '#disabled' => (bool) (!module_exists('ldap_authorization')),
     ];
 
     $form['email'] = [
@@ -511,7 +511,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
       '#type' => 'fieldset',
       '#title' => t('Single Sign-On'),
       '#collapsible' => TRUE,
-      '#collapsed' => (boolean) (!$this->ssoEnabled),
+      '#collapsed' => (bool) (!$this->ssoEnabled),
     ];
 
     if ($this->ssoEnabled) {
@@ -534,7 +534,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
       '#title' => t('Strip REMOTE_USER domain name'),
       '#description' => t($this->ssoRemoteUserStripDomainNameDescription),
       '#default_value' => $this->ssoRemoteUserStripDomainName,
-      '#disabled' => (boolean) (!$this->ssoEnabled),
+      '#disabled' => (bool) (!$this->ssoEnabled),
     ];
 
     $form['sso']['seamlessLogin'] = [
@@ -542,7 +542,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
       '#title' => t('Turn on automated/seamless single sign-on'),
       '#description' => t($this->seamlessLogInDescription),
       '#default_value' => $this->seamlessLogin,
-      '#disabled' => (boolean) (!$this->ssoEnabled),
+      '#disabled' => (bool) (!$this->ssoEnabled),
     ];
 
     $form['sso']['ssoNotifyAuthentication'] = [
@@ -550,7 +550,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
       '#title' => t('Notify user of successful authentication'),
       '#description' => t($this->ssoNotifyAuthenticationDescription),
       '#default_value' => $this->ssoNotifyAuthentication,
-      '#disabled' => (boolean) (!$this->ssoEnabled),
+      '#disabled' => (bool) (!$this->ssoEnabled),
     ];
 
     $form['sso']['cookieExpire'] = [
@@ -559,7 +559,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
       '#description' => t($this->cookieExpireDescription),
       '#default_value' => $this->cookieExpire,
       '#options' => $this->cookieExpirePeriod,
-      '#disabled' => (boolean) (!$this->ssoEnabled),
+      '#disabled' => (bool) (!$this->ssoEnabled),
     ];
 
     $form['sso']['ldapImplementation'] = [
@@ -568,7 +568,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
       '#description' => t($this->ldapImplementationDescription),
       '#default_value' => $this->ldapImplementation,
       '#options' => $this->ldapImplementationOptions,
-      '#disabled' => (boolean) (!$this->ssoEnabled),
+      '#disabled' => (bool) (!$this->ssoEnabled),
     ];
 
     $form['sso']['ssoExcludedPaths'] = [
@@ -576,7 +576,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
       '#title' => t('SSO Excluded Paths'),
       '#description' => t($this->ssoExcludedPathsDescription),
       '#default_value' => $this->arrayToLines($this->ssoExcludedPaths),
-      '#disabled' => (boolean) (!$this->ssoEnabled),
+      '#disabled' => (bool) (!$this->ssoEnabled),
     ];
 
     $form['sso']['ssoExcludedHosts'] = [
@@ -584,7 +584,7 @@ class LdapAuthenticationConfAdmin extends LdapAuthenticationConf {
       '#title' => t('SSO Excluded Hosts'),
       '#description' => t($this->ssoExcludedHostsDescription),
       '#default_value' => $this->arrayToLines($this->ssoExcludedHosts),
-      '#disabled' => (boolean) (!$this->ssoEnabled),
+      '#disabled' => (bool) (!$this->ssoEnabled),
     ];
 
     $form['submit'] = [

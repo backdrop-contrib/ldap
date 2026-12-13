@@ -304,9 +304,9 @@ class LdapServer {
       }
     }
 
-    $this->paginationEnabled = (boolean) (ldap_servers_php_supports_pagination() && $this->searchPagination);
+    $this->paginationEnabled = (bool) (ldap_servers_php_supports_pagination() && $this->searchPagination);
 
-    $this->queriableWithoutUserCredentials = (boolean) (
+    $this->queriableWithoutUserCredentials = (bool) (
       $this->bind_method == LDAP_SERVERS_BIND_METHOD_SERVICE_ACCT ||
       $this->bind_method == LDAP_SERVERS_BIND_METHOD_ANON_USER
     );

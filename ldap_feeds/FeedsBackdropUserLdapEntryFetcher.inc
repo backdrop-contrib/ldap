@@ -43,7 +43,7 @@ class FeedsBackdropUserLdapEntryFetcherResult extends FeedsFetcherResult {
     $users = entity_load('user', array_keys($entities['user']));
     if ($this->filterRoles) {
       $selectedRoles = array_filter($this->filterRoles);
-      $filterOnRoles = (boolean) (count($selectedRoles));
+      $filterOnRoles = (bool) (count($selectedRoles));
     }
     else {
       $filterOnRoles = FALSE;
