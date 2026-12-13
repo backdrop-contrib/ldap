@@ -367,15 +367,15 @@ class LdapTestFunctions {
         'count' => 1,
       ],
       'faculty' => [
-        0 => (int) (boolean) $user['faculty'],
+        0 => (int) (bool) $user['faculty'],
         'count' => 1,
       ],
       'staff' => [
-        0 => (int) (boolean) $user['staff'],
+        0 => (int) (bool) $user['staff'],
         'count' => 1,
       ],
       'student' => [
-        0 => (int) (boolean) $user['student'],
+        0 => (int) (bool) $user['student'],
         'count' => 1,
       ],
       'gpa' => [
@@ -383,7 +383,7 @@ class LdapTestFunctions {
         'count' => 1,
       ],
       'probation' => [
-        0 => (int) (boolean) $user['probation'],
+        0 => (int) (bool) $user['probation'],
         'count' => 1,
       ],
       'password'  => [

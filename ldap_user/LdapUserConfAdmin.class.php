@@ -271,7 +271,7 @@ the top of this form.
     foreach ([LDAP_USER_PROV_DIRECTION_TO_BACKDROP_USER, LDAP_USER_PROV_DIRECTION_TO_LDAP_ENTRY] as $direction) {
       $sid = $this->provisionSidFromDirection[$direction];
       $ldap_server = ($sid) ? ldap_servers_get_servers($sid, NULL, TRUE) : FALSE;
-      $ldap_server_selected = (boolean) $ldap_server;
+      $ldap_server_selected = (bool) $ldap_server;
 
       if ($direction == LDAP_USER_PROV_DIRECTION_TO_BACKDROP_USER) {
         $parent_fieldset = 'basic_to_backdrop';
@@ -454,7 +454,7 @@ EOT;
     $warnings = [];
     $tokens = [];
 
-    $has_backdrop_acct_prov_servers = (boolean) ($this->backdropAcctProvisionServer);
+    $has_backdrop_acct_prov_servers = (bool) ($this->backdropAcctProvisionServer);
     $has_backdrop_acct_prov_settings_options = (count(array_filter($this->backdropAcctProvisionTriggers)) > 0);
 
     if (!$has_backdrop_acct_prov_servers && $has_backdrop_acct_prov_settings_options) {
@@ -464,7 +464,7 @@ EOT;
       $warnings['backdropAcctProvisionTriggers'] = t('Servers are enabled to provide provisioning to Backdrop, but no Backdrop Account Provisioning Options are selected. This will result in no synching happening.', $tokens);
     }
 
-    $has_ldap_prov_servers = (boolean) ($this->ldapEntryProvisionServer);
+    $has_ldap_prov_servers = (bool) ($this->ldapEntryProvisionServer);
     $has_ldap_prov_settings_options = (count(array_filter($this->ldapEntryProvisionTriggers)) > 0);
     if (!$has_ldap_prov_servers && $has_ldap_prov_settings_options) {
       $warnings['ldapEntryProvisionServer'] = t('No Servers are enabled to provide provisioning to ldap, but LDAP Entry Options are selected.', $tokens);
@@ -932,10 +932,10 @@ EOT;
 
     if ($mapping) {
       if ($prov_event == LDAP_USER_EVENT_CREATE_LDAP_ENTRY || $prov_event == LDAP_USER_EVENT_SYNCH_TO_LDAP_ENTRY) {
-        $configurable = (boolean) (!isset($mapping['configurable_to_ldap']) || $mapping['configurable_to_ldap']);
+        $configurable = (bool) (!isset($mapping['configurable_to_ldap']) || $mapping['configurable_to_ldap']);
       }
       elseif ($prov_event == LDAP_USER_EVENT_CREATE_BACKDROP_USER || $prov_event == LDAP_USER_EVENT_SYNCH_TO_BACKDROP_USER) {
-        $configurable = (boolean) (!isset($mapping['configurable_to_backdrop']) || $mapping['configurable_to_backdrop']);
+        $configurable = (bool) (!isset($mapping['configurable_to_backdrop']) || $mapping['configurable_to_backdrop']);
       }
     }
     else {

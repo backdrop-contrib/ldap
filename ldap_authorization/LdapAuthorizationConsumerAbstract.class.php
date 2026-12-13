@@ -389,7 +389,7 @@ class LdapAuthorizationConsumerAbstract {
           // Revoke case 1: user has authorization, revoke it. revokeSingleAuthorization will remove $user_auth_data[$consumer_id]
           // defer to default for $user_save param.
           $results[$consumer_id] = $this->revokeSingleAuthorization($user, $consumer_id, $consumer, $user_auth_data, $user_save);
-          $log .= t(',result=') . (boolean) ($results[$consumer_id]);
+          $log .= t(',result=') . (bool) ($results[$consumer_id]);
         }
         elseif ($user_has_authorization_recorded) {
           // Revoke case 2: user does not have authorization, but has record of it. remove record of it.

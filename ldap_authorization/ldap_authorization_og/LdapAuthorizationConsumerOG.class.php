@@ -123,7 +123,7 @@ class LdapAuthorizationConsumerOG extends LdapAuthorizationConsumerAbstract {
         else {
           $to_simplified = FALSE;
         }
-        $simplified = (boolean) ($group_entity);
+        $simplified = (bool) ($group_entity);
         if (!$group_entity && ($group_entity = @entity_load($entity_type, $group_name_or_entity_id))) {
           $group_entity_id = $group_name_or_entity_id;
         }
@@ -503,7 +503,7 @@ class LdapAuthorizationConsumerOG extends LdapAuthorizationConsumerAbstract {
         // Ungroup if only authenticated and anonymous role left.
         if (in_array($authenticated_rid, $revoking_rids) || count($remaining_rids) == 0) {
           $entity = og_ungroup($group_entity_type, $gid, 'user', $user->uid);
-          $result = (boolean) ($entity);
+          $result = (bool) ($entity);
         }
       }
     }

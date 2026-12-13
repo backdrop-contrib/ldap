@@ -90,7 +90,7 @@ function _ldap_authorizations_user_authorizations(&$user, $op, $consumer_type, $
     $ldap_authenticated = $user->ldap_authenticated;
   }
   else {
-    $ldap_authenticated = (boolean) (module_exists('ldap_authentication') && ldap_authentication_ldap_authenticated($user));
+    $ldap_authenticated = (bool) (module_exists('ldap_authentication') && ldap_authentication_ldap_authenticated($user));
   }
   $watchdog_tokens['%ldap_authenticated'] = ($ldap_authenticated) ? 'yes' : 'no';
 

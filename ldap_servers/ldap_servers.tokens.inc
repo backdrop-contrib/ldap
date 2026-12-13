@@ -402,7 +402,7 @@ function ldap_servers_token_tokenize_user_account($user_account, $token_keys = '
   $detailed_watchdog_log = (module_exists('ldap_help')) ? config_get('ldap_help.settings', 'ldap_help_watchdog_detail') : 0;
   $tokens = [];
 
-  $user_entered_password_available = (boolean) ldap_user_ldap_provision_pwd('get');
+  $user_entered_password_available = (bool) ldap_user_ldap_provision_pwd('get');
   if ($token_keys == 'all') {
     // Add lowercase keyed entries to ldap array.
     foreach ((array) $user_account as $property_name => $value) {
